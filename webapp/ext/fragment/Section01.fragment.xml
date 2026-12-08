@@ -1,0 +1,26 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:macros="sap.fe.macros"
+    xmlns:macrosTable="sap.fe.macros.table">
+    <VBox>
+        <macros:Form
+            id="rootForm"
+            metaPath="@com.sap.vocabularies.UI.v1.FieldGroup#General"
+            title="{i18n>formTitle}"/>
+        <macros:Table
+            id="itemsTable"
+            type="GridTable"
+            metaPath="_Items/@com.sap.vocabularies.UI.v1.LineItem"
+            header="{i18n>itemsTitle}"
+            readOnly="true">
+            <macros:actions>
+                <macrosTable:Action
+                    key="createItem"
+                    text="{i18n>create}"
+                    enabled="{= ${ui>/isEditable} === true}"
+                    press=".extension.zaifevertical0010.ext.controller.ObjectPageExt.onCreateItem"/>
+            </macros:actions>
+        </macros:Table>
+    </VBox>
+</core:FragmentDefinition>

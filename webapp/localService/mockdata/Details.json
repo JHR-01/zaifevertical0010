@@ -1,0 +1,8 @@
+[
+  { "ID": "D0001", "MasterID": "M0001", "Material": "MAT-A-01", "Quantity": 4, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "D0002", "MasterID": "M0001", "Material": "MAT-A-02", "Quantity": 6, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "D0003", "MasterID": "M0002", "Material": "MAT-B-01", "Quantity": 12, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "D0004", "MasterID": "M0002", "Material": "MAT-B-02", "Quantity": 8, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "D0005", "MasterID": "M0003", "Material": "MAT-C-01", "Quantity": 15, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "D0006", "MasterID": "M0003", "Material": "MAT-C-02", "Quantity": 15, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false }
+]

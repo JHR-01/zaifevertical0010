@@ -1,0 +1,5 @@
+[
+  { "ID": "M0001", "RootID": "ROOT1", "Name": "Master A", "Quantity": 10, "Remark": "First", "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "M0002", "RootID": "ROOT1", "Name": "Master B", "Quantity": 20, "Remark": "Second", "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "M0003", "RootID": "ROOT1", "Name": "Master C", "Quantity": 30, "Remark": "Third", "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false }
+]

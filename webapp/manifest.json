@@ -1,0 +1,115 @@
+{
+  "_version": "2.0.0",
+  "sap.app": {
+    "id": "zaifevertical0010",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": { "version": "0.0.1" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
+        "settings": { "localUri": "annotations/annotation.xml" }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata4/zaife/vertical/",
+        "type": "OData",
+        "settings": {
+          "annotations": ["annotation"],
+          "localUri": "localService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.20",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.fe.macros": {}
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zaifevertical0010.i18n.i18n",
+          "supportedLocales": [""],
+          "fallbackLocale": ""
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ObjectPage.ObjectPageController#zaifevertical0010::RootObjectPage": {
+            "controllerName": "zaifevertical0010.ext.controller.ObjectPageExt"
+          }
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "name": "RootObjectPage",
+          "pattern": "Root({key}):?query:",
+          "target": "RootObjectPage"
+        }
+      ],
+      "targets": {
+        "RootObjectPage": {
+          "type": "Component",
+          "id": "RootObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Root",
+              "editableHeaderContent": false,
+              "sectionLayout": "Tabs",
+              "content": {
+                "body": {
+                  "sections": {
+                    "Section01": {
+                      "template": "zaifevertical0010.ext.fragment.Section01",
+                      "title": "{i18n>section01}"
+                    },
+                    "Section02": {
+                      "template": "zaifevertical0010.ext.fragment.Section02",
+                      "title": "{i18n>section02}",
+                      "position": { "placement": "After", "anchor": "Section01" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

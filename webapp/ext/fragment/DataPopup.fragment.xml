@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:macros="sap.fe.macros">
+    <Dialog
+        title="{i18n>popupTitle}"
+        contentWidth="40rem">
+        <content>
+            <macros:Table
+                id="popupTable"
+                type="GridTable"
+                contextPath="/PopupData"
+                metaPath="@com.sap.vocabularies.UI.v1.LineItem"
+                header="{i18n>popupTitle}"
+                readOnly="true"
+                selectionMode="None"/>
+        </content>
+        <endButton>
+            <Button text="{i18n>close}" press=".onClosePopup"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

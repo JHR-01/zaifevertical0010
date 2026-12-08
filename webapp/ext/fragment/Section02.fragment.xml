@@ -1,0 +1,32 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:macros="sap.fe.macros"
+    xmlns:macrosTable="sap.fe.macros.table">
+    <VBox>
+        <macros:Table
+            id="mastersTable"
+            metaPath="_Masters/@com.sap.vocabularies.UI.v1.LineItem"
+            header="{i18n>mastersTitle}"
+            type="GridTable"
+            selectionMode="ForceSingle"
+            selectionChange=".extension.zaifevertical0010.ext.controller.ObjectPageExt.onMasterSelectionChange">
+            <macros:actions>
+                <macrosTable:Action
+                    key="openPopup"
+                    text="{i18n>openPopup}"
+                    press=".extension.zaifevertical0010.ext.controller.ObjectPageExt.onOpenPopup"/>
+            </macros:actions>
+        </macros:Table>
+        <!-- 선택한 Master의 Context를 이 컨테이너에 지정한다 -->
+        <VBox id="detailBox">
+            <macros:Table
+                id="detailsTable"
+                type="GridTable"
+                contextPath="/Root/_Masters"
+                metaPath="_Details/@com.sap.vocabularies.UI.v1.LineItem"
+                header="{i18n>detailsTitle}"
+                readOnly="true"/>
+        </VBox>
+    </VBox>
+</core:FragmentDefinition>

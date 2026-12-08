@@ -1,0 +1,19 @@
+{
+  "name": "zaifevertical0010",
+  "version": "0.0.1",
+  "description": "Vertical Work Page (OData V4 mock)",
+  "private": true,
+  "main": "webapp/index.html",
+  "scripts": {
+    "start": "fiori run --config ./ui5-mock.yaml --open \"test/flp.html#app-preview\"",
+    "start-mock": "fiori run --config ./ui5-mock.yaml --open \"test/flp.html#app-preview\"",
+    "start-remote": "fiori run --config ./ui5-mock.yaml --accept-remote-connections --open \"test/flp.html#app-preview\"",
+    "start-noopen": "fiori run --config ./ui5-mock.yaml",
+    "build": "ui5 build --config ui5.yaml --clean-dest --dest dist"
+  },
+  "devDependencies": {
+    "@sap-ux/ui5-middleware-fe-mockserver": "^2",
+    "@sap/ux-ui5-tooling": "^1",
+    "@ui5/cli": "^4"
+  }
+}

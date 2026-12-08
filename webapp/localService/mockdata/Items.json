@@ -1,0 +1,5 @@
+[
+  { "ID": "I0001", "RootID": "ROOT1", "Name": "Sample item 1", "CreatedAt": "2026-12-01T09:00:00Z", "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "I0002", "RootID": "ROOT1", "Name": "Sample item 2", "CreatedAt": "2026-12-02T09:00:00Z", "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "I0003", "RootID": "ROOT1", "Name": "Sample item 3", "CreatedAt": "2026-12-03T09:00:00Z", "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false }
+]
