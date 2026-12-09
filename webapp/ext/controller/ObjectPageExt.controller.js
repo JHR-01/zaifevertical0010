@@ -13,6 +13,16 @@ sap.ui.define(
                     onAfterBinding: function () {
                         this._setDetailContext(null);
                     }
+                },
+                editFlow: {
+                    // Draft Context가 사라지기 전에 선택을 해제한다.
+                    // 선택이 남아 있으면 sap.fe가 이미 사라진 Context를 읽다가 TypeError를 낸다.
+                    onBeforeSave: function () {
+                        this._clearSelections();
+                    },
+                    onBeforeDiscard: function () {
+                        this._clearSelections();
+                    }
                 }
             },
 
@@ -46,6 +56,17 @@ sap.ui.define(
 
             _byId: function (sId) {
                 return this.base.getExtensionAPI().byId(SECTION + sId);
+            },
+
+            _clearSelections: function () {
+                ["detailsTable", "mastersTable"].forEach((sId) => {
+                    const oTable = this._byId(sId);
+                    if (oTable && oTable.getSelectedContexts) {
+                        oTable.getSelectedContexts().forEach(function (oSelected) {
+                            oSelected.setSelected(false);
+                        });
+                    }
+                });
             },
 
             // null을 지정하면 상위 Context를 상속하지 않아 Detail Table이 빈다.

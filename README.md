@@ -1,4 +1,4 @@
-, # zaifevertical0010 — Vertical Work Page
+# zaifevertical0010 — Vertical Work Page
 
 SAPUI5 1.136.20 / Fiori Elements V4 Object Page + FPM Custom Section / OData V4 Mock Server.
 SAP 백엔드와 인증 정보 없이 실행된다. (UI5 라이브러리는 `https://ui5.sap.com`에서 받으므로 인터넷 연결은 필요하다.)
@@ -49,7 +49,6 @@ npm run build
 
 ## 알려진 사항
 
-- 콘솔에 `@$ui5.context.isTransient` TypeError(sap.fe 내부 updateDeleteInfoForSelectedContexts)가 Detail 컨텍스트 전환 시 발생한다. 화면 동작에는 영향이 없었지만 원인은 미해결이다.
 - 빌드 시 `localService/mockdata/*.js`가 top-level scope 경고를 낸다(빌드는 성공, Mock 전용 파일이라 dist에서 쓰지 않는다).
 - Master는 셀이 아니라 왼쪽 행 선택기를 눌러야 선택된다.
 - Edit/Save/Discard로 화면이 다시 바인딩되면 선택이 사라지고 Detail은 비워진다.
