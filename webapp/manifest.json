@@ -105,8 +105,7 @@
                 "body": {
                   "sections": {
                     "WorkContent": {
-                      "template": "zaifevertical0010.ext.fragment.WorkContent",
-                      "title": "{i18n>workContent}"
+                      "template": "zaifevertical0010.ext.fragment.WorkContent"
                     }
                   }
                 }
