@@ -77,9 +77,14 @@
         </Key>
         <Property Name="ID" Type="Edm.String" MaxLength="10" Nullable="false"/>
         <Property Name="RootID" Type="Edm.String" MaxLength="10"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="1"/>
+        <Property Name="StatusText" Type="Edm.String" MaxLength="10"/>
+        <Property Name="StatusCriticality" Type="Edm.Int32"/>
         <Property Name="Name" Type="Edm.String" MaxLength="60"/>
         <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
         <Property Name="Remark" Type="Edm.String" MaxLength="255"/>
+        <Property Name="ConfirmedCount" Type="Edm.Int32"/>
+        <Property Name="ConfirmedQuantity" Type="Edm.Decimal" Precision="13" Scale="3"/>
         <NavigationProperty Name="_Details" Type="Collection(VerticalService.Details)">
           <ReferentialConstraint Property="ID" ReferencedProperty="MasterID"/>
           <OnDelete Action="Cascade"/>
@@ -158,6 +163,10 @@
         <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
         <ReturnType Type="VerticalService.Root"/>
       </Action>
+      <Action Name="confirmSelection" IsBound="true">
+        <Parameter Name="in" Type="VerticalService.Masters"/>
+        <Parameter Name="DetailIDs" Type="Edm.String"/>
+      </Action>
       <Annotations Target="VerticalService.EntityContainer">
         <Annotation Term="Common.AddressViaNavigationPath" Bool="true"/>
       </Annotations>
@@ -175,12 +184,15 @@
         <Annotation Term="Common.Label" String="ID"/>
       </Annotations>
       <Annotations Target="VerticalService.Root/Title">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
         <Annotation Term="Common.Label" String="Title"/>
       </Annotations>
       <Annotations Target="VerticalService.Root/Description">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
         <Annotation Term="Common.Label" String="Description"/>
       </Annotations>
       <Annotations Target="VerticalService.Root/Plant">
+        <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/ReadOnly"/>
         <Annotation Term="Common.Label" String="Plant"/>
       </Annotations>
       <Annotations Target="VerticalService.Root/IsActiveEntity">
@@ -205,7 +217,7 @@
             </PropertyValue>
           </Record>
         </Annotation>
-        <Annotation Term="Common.Label" String="Create"/>
+        <Annotation Term="Common.Label" String="Execute"/>
       </Annotations>
       <Annotations Target="VerticalService.EntityContainer/Items">
         <Annotation Term="Common.DraftNode">
@@ -257,6 +269,21 @@
         <Annotation Term="UI.Hidden" Bool="true"/>
         <Annotation Term="Core.Computed" Bool="true"/>
       </Annotations>
+      <Annotations Target="VerticalService.Masters/Status">
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Text" Path="StatusText">
+          <Annotation Term="UI.TextArrangement" EnumMember="UI.TextArrangementType/TextOnly"/>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Status"/>
+      </Annotations>
+      <Annotations Target="VerticalService.Masters/StatusText">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="VerticalService.Masters/StatusCriticality">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
       <Annotations Target="VerticalService.Masters/Name">
         <Annotation Term="Core.Computed" Bool="true"/>
         <Annotation Term="Common.Label" String="Name"/>
@@ -266,6 +293,14 @@
       </Annotations>
       <Annotations Target="VerticalService.Masters/Remark">
         <Annotation Term="Common.Label" String="Remark"/>
+      </Annotations>
+      <Annotations Target="VerticalService.Masters/ConfirmedCount">
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="Confirmed Count"/>
+      </Annotations>
+      <Annotations Target="VerticalService.Masters/ConfirmedQuantity">
+        <Annotation Term="Core.Computed" Bool="true"/>
+        <Annotation Term="Common.Label" String="Confirmed Quantity"/>
       </Annotations>
       <Annotations Target="VerticalService.Masters/IsActiveEntity">
         <Annotation Term="UI.Hidden" Bool="true"/>
@@ -278,6 +313,18 @@
       </Annotations>
       <Annotations Target="VerticalService.Masters/DraftAdministrativeData">
         <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="VerticalService.confirmSelection(VerticalService.Masters)">
+        <Annotation Term="Common.SideEffects">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="TargetEntities">
+              <Collection>
+                <NavigationPropertyPath>in</NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Label" String="Confirm Selection"/>
       </Annotations>
       <Annotations Target="VerticalService.EntityContainer/Details">
         <Annotation Term="Common.DraftNode">

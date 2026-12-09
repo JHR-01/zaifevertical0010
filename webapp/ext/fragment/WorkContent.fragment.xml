@@ -1,0 +1,68 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:macros="sap.fe.macros"
+    xmlns:macrosTable="sap.fe.macros.table">
+    <VBox width="100%">
+        <IconTabBar id="workTabs" expandable="false" applyContentPadding="false">
+            <items>
+                <!-- Section 01 -->
+                <IconTabFilter id="tab01" key="tab01" text="{i18n>tab01}">
+                    <VBox>
+                        <macros:Form
+                            id="rootForm"
+                            metaPath="@com.sap.vocabularies.UI.v1.FieldGroup#General"
+                            title="{i18n>formTitle}"/>
+                        <macros:Table
+                            id="itemsTable"
+                            type="GridTable"
+                            metaPath="_Items/@com.sap.vocabularies.UI.v1.LineItem"
+                            header="{i18n>itemsTitle}"
+                            readOnly="true">
+                            <macros:actions>
+                                <macrosTable:Action
+                                    key="createItem"
+                                    text="{i18n>execute}"
+                                    enabled="{= ${ui>/isEditable} === true}"
+                                    press=".extension.zaifevertical0010.ext.controller.ObjectPageExt.onCreateItem"/>
+                            </macros:actions>
+                        </macros:Table>
+                    </VBox>
+                </IconTabFilter>
+                <!-- Section 02 -->
+                <IconTabFilter id="tab02" key="tab02" text="{i18n>tab02}">
+                    <VBox>
+                        <macros:Table
+                            id="mastersTable"
+                            type="GridTable"
+                            metaPath="_Masters/@com.sap.vocabularies.UI.v1.LineItem"
+                            header="{i18n>mastersTitle}"
+                            selectionMode="ForceSingle"
+                            selectionChange=".extension.zaifevertical0010.ext.controller.ObjectPageExt.onMasterSelectionChange"/>
+                        <!-- 선택한 Master의 Context를 이 컨테이너에 지정한다 -->
+                        <VBox id="detailBox">
+                            <macros:Table
+                                id="detailsTable"
+                                type="GridTable"
+                                contextPath="/Root/_Masters"
+                                metaPath="_Details/@com.sap.vocabularies.UI.v1.LineItem"
+                                header="{i18n>detailsTitle}"
+                                readOnly="true"
+                                selectionMode="ForceMulti">
+                                <macros:actions>
+                                    <macrosTable:Action
+                                        key="confirmSelection"
+                                        text="{i18n>confirmSelection}"
+                                        requiresSelection="true"
+                                        enableOnSelect="multi"
+                                        enabled="{= ${ui>/isEditable} === true}"
+                                        press=".extension.zaifevertical0010.ext.controller.ObjectPageExt.onConfirmSelection"/>
+                                </macros:actions>
+                            </macros:Table>
+                        </VBox>
+                    </VBox>
+                </IconTabFilter>
+            </items>
+        </IconTabBar>
+    </VBox>
+</core:FragmentDefinition>

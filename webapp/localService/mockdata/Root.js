@@ -2,7 +2,7 @@
 module.exports = {
     executeAction: async function (actionDefinition, actionData, keys, odataRequest) {
         if (actionDefinition.name !== "createItem") {
-            return this.base.executeAction?.(actionDefinition, actionData, keys, odataRequest);
+            return undefined;
         }
         // Draft(편집 모드)에서만 생성한다. Cancel 시 Draft와 함께 폐기된다.
         if (String(keys.IsActiveEntity) !== "false") {

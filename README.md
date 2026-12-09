@@ -1,4 +1,4 @@
-# zaifevertical0010 — Vertical Work Page
+, # zaifevertical0010 — Vertical Work Page
 
 SAPUI5 1.136.20 / Fiori Elements V4 Object Page + FPM Custom Section / OData V4 Mock Server.
 SAP 백엔드와 인증 정보 없이 실행된다. (UI5 라이브러리는 `https://ui5.sap.com`에서 받으므로 인터넷 연결은 필요하다.)
@@ -20,21 +20,25 @@ npm run build
 | 파일 | 역할 |
 |---|---|
 | `webapp/Component.js` | 내부 해시가 비어 있으면 고정 키 Root(`ROOT1`)로 진입 |
-| `webapp/manifest.json` | Object Page 라우트 1개, Custom Section 2개, Controller Extension |
-| `webapp/ext/fragment/` | Section01, Section02, DataPopup |
-| `webapp/ext/controller/ObjectPageExt.controller.js` | 생성 Action 호출, Master-Detail 연결, 팝업 |
+| `webapp/manifest.json` | Object Page 라우트 1개, Custom Section 1개(WorkContent), 헤더 액션 계획정보, Controller Extension |
+| `webapp/ext/fragment/` | WorkContent(IconTabBar: Section 01/02), DataPopup |
+| `webapp/ext/controller/ObjectPageExt.controller.js` | Execute/선택확정 Action 호출, Master-Detail 연결 |
 | `webapp/annotations/annotation.xml` | HeaderInfo, FieldGroup, LineItem, 추가/삭제 숨김 |
-| `webapp/localService/` | metadata, Mock 데이터, `Root.js`(createItem Mock) |
+| `webapp/localService/` | metadata, Mock 데이터, `Root.js`(createItem Mock), `Masters.js`(confirmSelection Mock) |
 
 ## 구현 시 결정한 사항
 
 - Items, Masters, Details는 Root의 Composition이며 Draft를 사용한다.
 - 수정 가능 필드: Form(Title, Description, Plant), Master(Quantity, Remark). 나머지는 `Core.Computed`.
-- `생성`은 Bound Action `createItem`이며 편집 모드에서만 활성화된다.
+- `Execute`(Items 테이블)는 Bound Action `createItem`이며 편집 모드에서만 활성화된다.
+- `선택확정`(Details 테이블)은 Master에 바인딩된 Action `confirmSelection`이며 Detail을 다중 선택하고 편집 모드일 때만 활성화된다. 파라미터는 `DetailIDs`(Edm.String, 쉼표 구분) 하나다. Collection 파라미터는 invokeAction 동작을 확인하지 못했고 RAP에서 매핑도 단순하지 않아 Mock 가정으로 문자열을 택했다.
+- Master의 Status/ConfirmedCount/ConfirmedQuantity는 Core.Computed이며 확정 시 Mock이 갱신한다. Status는 Criticality로 표시한다.
+- Form 필드는 FieldControl ReadOnly이다(Title, Description, Plant).
+- 헤더 액션 `계획정보`는 DataPopup을 연다. 팝업의 `this`(ExtensionAPI) 사용은 실행으로 확인했다.
 - Master Table은 `selectionMode="ForceSingle"`. `Single`은 선택이 필요한 Action이 없으면 선택이 꺼진다.
 - Master Table은 Grid Table이다. 행 선택기를 다시 누르면 선택이 해제되고 Detail이 비워진다.
 - 모든 테이블(Items, Masters, Details, Popup)은 Grid Table이다. 휴대폰에서는 넘치는 컬럼을 가로 스크롤로 본다.
-- Section은 `sectionLayout: "Tabs"`로 탭 전환한다.
+- Section은 단일 Custom Section 안의 IconTabBar로 전환한다. v0.2 스펙이 이전의 `sectionLayout: "Tabs"` 방식을 대체했다.
 - 화면 라벨은 영어/한국어가 섞여 있다. 필드 라벨은 metadata, 버튼 텍스트는 i18n에서 온다.
 
 ## Mock Server 제약
@@ -45,6 +49,8 @@ npm run build
 
 ## 알려진 사항
 
+- 콘솔에 `@$ui5.context.isTransient` TypeError(sap.fe 내부 updateDeleteInfoForSelectedContexts)가 Detail 컨텍스트 전환 시 발생한다. 화면 동작에는 영향이 없었지만 원인은 미해결이다.
+- 빌드 시 `localService/mockdata/*.js`가 top-level scope 경고를 낸다(빌드는 성공, Mock 전용 파일이라 dist에서 쓰지 않는다).
 - Master는 셀이 아니라 왼쪽 행 선택기를 눌러야 선택된다.
 - Edit/Save/Discard로 화면이 다시 바인딩되면 선택이 사라지고 Detail은 비워진다.
 - 정렬, 설정 변경 등 그 밖의 재조회 상황은 확인하지 않았다.
@@ -57,4 +63,4 @@ npm run build
 3. 네임스페이스 `VerticalService`: `annotation.xml`, 컨트롤러의 `CREATE_ACTION`
 4. `Component.js`의 `ROOT_PATH`(키 타입/값). Singleton 사용 여부는 백엔드 설계 시 결정
 5. Entity/필드명이 달라지면 `annotation.xml`, Fragment의 `metaPath`/`contextPath`
-6. `createItem` Action과 SideEffects를 RAP Behavior에 정의 (바인딩 파라미터 경로 확인)
+6. `createItem`/`confirmSelection` Action과 SideEffects를 RAP Behavior에 정의 (바인딩 파라미터 경로 확인)

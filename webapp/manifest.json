@@ -90,18 +90,23 @@
             "settings": {
               "contextPath": "/Root",
               "editableHeaderContent": false,
-              "sectionLayout": "Tabs",
               "content": {
+                "header": {
+                  "actions": {
+                    "PlanInfo": {
+                      "press": "zaifevertical0010.ext.handler.PlanInfo.onOpenPlanInfo",
+                      "text": "{i18n>planInfo}",
+                      "visible": true,
+                      "enabled": true,
+                      "position": { "placement": "Before", "anchor": "EditAction" }
+                    }
+                  }
+                },
                 "body": {
                   "sections": {
-                    "Section01": {
-                      "template": "zaifevertical0010.ext.fragment.Section01",
-                      "title": "{i18n>section01}"
-                    },
-                    "Section02": {
-                      "template": "zaifevertical0010.ext.fragment.Section02",
-                      "title": "{i18n>section02}",
-                      "position": { "placement": "After", "anchor": "Section01" }
+                    "WorkContent": {
+                      "template": "zaifevertical0010.ext.fragment.WorkContent",
+                      "title": "{i18n>workContent}"
                     }
                   }
                 }
