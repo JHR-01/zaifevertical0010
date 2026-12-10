@@ -4,10 +4,9 @@ module.exports = {
         if (actionDefinition.name !== "createItem") {
             return undefined;
         }
-        // Draft(편집 모드)에서만 생성한다. Cancel 시 Draft와 함께 폐기된다.
-        if (String(keys.IsActiveEntity) !== "false") {
-            this.throwError("Items can only be created in edit mode", 400);
-        }
+        // Display 모드(Active)에서는 Active Item을 바로 생성하고, Edit 모드(Draft)에서는 Draft Item을 생성한다.
+        // Draft Item은 Cancel 시 폐기되고 Save 시 확정된다. (Display 모드의 저장 시점은 미확정, Mock 세션 기준)
+        const isDraft = String(keys.IsActiveEntity).replace(/'/g, "") === "false";
 
         const items = await this.base.getEntityInterface("Items");
         const all = await items.getAllEntries(odataRequest);
@@ -20,7 +19,7 @@ module.exports = {
                 RootID: String(keys.ID).replace(/'/g, ""),
                 Name: "New item " + next,
                 CreatedAt: new Date().toISOString(),
-                IsActiveEntity: false,
+                IsActiveEntity: !isDraft,
                 HasActiveEntity: false,
                 HasDraftEntity: false
             },

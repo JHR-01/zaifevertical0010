@@ -30,11 +30,12 @@ npm run build
 
 - Items, Masters, Details는 Root의 Composition이며 Draft를 사용한다.
 - 수정 가능 필드: Form(Title, Description, Plant), Master(Quantity, Remark). 나머지는 `Core.Computed`.
-- `Execute`(Items 테이블)는 Bound Action `createItem`이며 편집 모드에서만 활성화된다.
+- `Execute`(Items 테이블)는 Bound Action `createItem`이며 Display/Edit 모드 모두에서 항상 활성화된다. Items 테이블은 최초 진입 시 Binding Context를 지정하지 않아 조회 요청이 발생하지 않고, Execute 이후에만 조회한다(새로고침 시 다시 빈 상태). Mock은 Display 모드에서는 Active Item을, Edit 모드에서는 Draft Item을 생성한다. Display 모드 생성의 저장 시점은 미확정이다.
 - `선택확정`(Details 테이블)은 Master에 바인딩된 Action `confirmSelection`이며 Detail을 다중 선택하고 편집 모드일 때만 활성화된다. 파라미터는 `DetailIDs`(Edm.String, 쉼표 구분) 하나다. Collection 파라미터는 invokeAction 동작을 확인하지 못했고 RAP에서 매핑도 단순하지 않아 Mock 가정으로 문자열을 택했다.
 - Master의 Status/ConfirmedCount/ConfirmedQuantity는 Core.Computed이며 확정 시 Mock이 갱신한다. Status는 Criticality로 표시한다.
 - Form 필드는 FieldControl ReadOnly이다(Title, Description, Plant).
-- 헤더 액션 `계획정보`는 DataPopup을 연다. 팝업의 `this`(ExtensionAPI) 사용은 실행으로 확인했다.
+- 헤더 액션 `계획정보`는 활성 탭의 대상 테이블(Section 01: Items, Section 02: Master)에서 정확히 한 행을 선택했을 때만 활성화된다(`planInfo>/enabled` UI 상태 모델). 팝업은 선택 행 Context를 Dialog에 지정하고 `_Plan` Navigation(Items/Masters → PopupData, `ID`→`SourceID`)으로 관련 데이터만 조회한다. 팝업의 `this`(ExtensionAPI) 사용은 실행으로 확인했다.
+- 모든 Macro Table은 `rowCountMode="Interactive"`, `widthIncludingColumnHeader="true"`이며 Items는 15행, Master는 8행이다. 1.136.20 Macro Table의 직접 XML 속성으로 지원됨을 API 문서와 실행(`sap.ui.table.rowmodes.Interactive`)으로 확인했다. 기존 HTML5 `CssDefaults` 고정 너비는 제거했다.
 - Master Table은 `selectionMode="ForceSingle"`. `Single`은 선택이 필요한 Action이 없으면 선택이 꺼진다.
 - Master Table은 Grid Table이다. 행 선택기를 다시 누르면 선택이 해제되고 Detail이 비워진다.
 - 모든 테이블(Items, Masters, Details, Popup)은 Grid Table이다. 휴대폰에서는 넘치는 컬럼을 가로 스크롤로 본다.

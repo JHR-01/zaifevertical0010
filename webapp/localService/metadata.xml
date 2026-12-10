@@ -21,10 +21,12 @@
           <NavigationPropertyBinding Path="SiblingEntity" Target="Root"/>
         </EntitySet>
         <EntitySet Name="Items" EntityType="VerticalService.Items">
+          <NavigationPropertyBinding Path="_Plan" Target="PopupData"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="Items"/>
         </EntitySet>
         <EntitySet Name="Masters" EntityType="VerticalService.Masters">
           <NavigationPropertyBinding Path="_Details" Target="Details"/>
+          <NavigationPropertyBinding Path="_Plan" Target="PopupData"/>
           <NavigationPropertyBinding Path="SiblingEntity" Target="Masters"/>
         </EntitySet>
         <EntitySet Name="Details" EntityType="VerticalService.Details">
@@ -64,6 +66,9 @@
         <Property Name="RootID" Type="Edm.String" MaxLength="10"/>
         <Property Name="Name" Type="Edm.String" MaxLength="60"/>
         <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Precision="7"/>
+        <NavigationProperty Name="_Plan" Type="Collection(VerticalService.PopupData)">
+          <ReferentialConstraint Property="ID" ReferencedProperty="SourceID"/>
+        </NavigationProperty>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
         <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -88,6 +93,9 @@
         <NavigationProperty Name="_Details" Type="Collection(VerticalService.Details)">
           <ReferentialConstraint Property="ID" ReferencedProperty="MasterID"/>
           <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="_Plan" Type="Collection(VerticalService.PopupData)">
+          <ReferentialConstraint Property="ID" ReferencedProperty="SourceID"/>
         </NavigationProperty>
         <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
         <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
@@ -115,6 +123,7 @@
           <PropertyRef Name="ID"/>
         </Key>
         <Property Name="ID" Type="Edm.String" MaxLength="10" Nullable="false"/>
+        <Property Name="SourceID" Type="Edm.String" MaxLength="10"/>
         <Property Name="Code" Type="Edm.String" MaxLength="10"/>
         <Property Name="Description" Type="Edm.String" MaxLength="60"/>
       </EntityType>
@@ -377,6 +386,9 @@
             <PropertyValue Property="Updatable" Bool="false"/>
           </Record>
         </Annotation>
+      </Annotations>
+      <Annotations Target="VerticalService.PopupData/SourceID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
       </Annotations>
       <Annotations Target="VerticalService.PopupData/ID">
         <Annotation Term="Common.Label" String="ID"/>

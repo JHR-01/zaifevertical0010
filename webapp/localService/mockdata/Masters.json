@@ -1,5 +1,6 @@
 [
   { "ID": "M0001", "RootID": "ROOT1", "Status": "N", "StatusText": "미확정", "StatusCriticality": 2, "Name": "Master A", "Quantity": 10, "Remark": "First", "ConfirmedCount": 0, "ConfirmedQuantity": 0, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
   { "ID": "M0002", "RootID": "ROOT1", "Status": "N", "StatusText": "미확정", "StatusCriticality": 2, "Name": "Master B", "Quantity": 20, "Remark": "Second", "ConfirmedCount": 0, "ConfirmedQuantity": 0, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
-  { "ID": "M0003", "RootID": "ROOT1", "Status": "N", "StatusText": "미확정", "StatusCriticality": 2, "Name": "Master C", "Quantity": 30, "Remark": "Third", "ConfirmedCount": 0, "ConfirmedQuantity": 0, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false }
+  { "ID": "M0003", "RootID": "ROOT1", "Status": "N", "StatusText": "미확정", "StatusCriticality": 2, "Name": "Master C", "Quantity": 30, "Remark": "Third", "ConfirmedCount": 0, "ConfirmedQuantity": 0, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false },
+  { "ID": "M0004", "RootID": "ROOT1", "Status": "C", "StatusText": "확정", "StatusCriticality": 3, "Name": "Master D", "Quantity": 40, "Remark": "Confirmed sample", "ConfirmedCount": 2, "ConfirmedQuantity": 25, "IsActiveEntity": true, "HasActiveEntity": false, "HasDraftEntity": false }
 ]

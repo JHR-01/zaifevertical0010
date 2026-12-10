@@ -41,29 +41,14 @@
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="ID"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="15%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="Name"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="45%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="CreatedAt"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="40%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                     </Collection>
                 </Annotation>
@@ -75,65 +60,30 @@
                             <PropertyValue Property="Value" Path="Status"/>
                             <PropertyValue Property="Criticality" Path="StatusCriticality"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="12%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="ID"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="12%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="Name"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="20%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="Quantity"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="12%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="Remark"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="20%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="ConfirmedCount"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="12%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="ConfirmedQuantity"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="12%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                     </Collection>
                 </Annotation>
@@ -144,29 +94,14 @@
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="ID"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="20%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="Material"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="50%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                         <Record Type="UI.DataField">
                             <PropertyValue Property="Value" Path="Quantity"/>
                             <Annotation Term="UI.Importance" EnumMember="UI.ImportanceType/High"/>
-                            <Annotation Term="HTML5.CssDefaults">
-                                <Record>
-                                    <PropertyValue Property="width" String="30%"/>
-                                </Record>
-                            </Annotation>
                         </Record>
                     </Collection>
                 </Annotation>
